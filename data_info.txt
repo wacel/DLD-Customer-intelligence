@@ -1,0 +1,161 @@
+EDA Of the 1GB Dataset
+--- HEAD (5 rows) ---
+|    | transaction_id   |   procedure_id |   trans_group_id | trans_group_ar   | trans_group_en   | procedure_name_ar   | procedure_name_en     | instance_date   |   property_type_id | property_type_ar   | property_type_en   |   property_sub_type_id |   property_sub_type_ar |   property_sub_type_en | property_usage_ar   | property_usage_en   |   reg_type_id | reg_type_ar      | reg_type_en         |   area_id | area_name_ar   | area_name_en   |   building_name_ar |   building_name_en |   project_number |   project_name_ar |   project_name_en |   master_project_en |   master_project_ar | nearest_landmark_ar   | nearest_landmark_en   | nearest_metro_ar             | nearest_metro_en           | nearest_mall_ar   | nearest_mall_en   |   rooms_ar |   rooms_en |   has_parking |   procedure_area |   actual_worth |   meter_sale_price |   rent_value |   meter_rent_price |   no_of_parties_role_1 |   no_of_parties_role_2 |   no_of_parties_role_3 |
+|---:|:-----------------|---------------:|-----------------:|:-----------------|:-----------------|:--------------------|:----------------------|:----------------|-------------------:|:-------------------|:-------------------|-----------------------:|-----------------------:|-----------------------:|:--------------------|:--------------------|--------------:|:-----------------|:--------------------|----------:|:---------------|:---------------|-------------------:|-------------------:|-----------------:|------------------:|------------------:|--------------------:|--------------------:|:----------------------|:----------------------|:-----------------------------|:---------------------------|:------------------|:------------------|-----------:|-----------:|--------------:|-----------------:|---------------:|-------------------:|-------------:|-------------------:|-----------------------:|-----------------------:|-----------------------:|
+|  0 | 3-9-2006-163     |              9 |                3 | هبات             | Gifts            | هبه                 | Grant                 | 16-10-2006      |                  4 | فيلا               | Villa              |                    nan |                    nan |                    nan | سكني                | Residential         |             1 | العقارات القائمة | Existing Properties |       278 | منخول          | Mankhool       |                nan |                nan |              nan |               nan |               nan |                 nan |                 nan | برج خليفة             | Burj Khalifa          | محطة مترو بنك أبوظبي التجاري | ADCB Metro Station         | مول دبي           | Dubai Mall        |        nan |        nan |             0 |          3162.42 |        1.2e+07 |            3794.56 |          nan |                nan |                      3 |                      1 |                      0 |
+|  1 | 3-9-2019-2944    |              9 |                3 | هبات             | Gifts            | هبه                 | Grant                 | 13-11-2019      |                  1 | أرض                | Land               |                    nan |                    nan |                    nan | سكني                | Residential         |             1 | العقارات القائمة | Existing Properties |       278 | منخول          | Mankhool       |                nan |                nan |              nan |               nan |               nan |                 nan |                 nan | برج خليفة             | Burj Khalifa          | محطة مترو بنك أبوظبي التجاري | ADCB Metro Station         | مول دبي           | Dubai Mall        |        nan |        nan |             0 |           209.09 |   916659       |            4384.04 |          nan |                nan |                      2 |                      4 |                      0 |
+|  2 | 2-13-1999-347    |             13 |                2 | رهون             | Mortgages        | تسجيل رهن           | Mortgage Registration | 22-03-1999      |                  1 | أرض                | Land               |                    nan |                    nan |                    nan | سكني                | Residential         |             1 | العقارات القائمة | Existing Properties |       278 | منخول          | Mankhool       |                nan |                nan |              nan |               nan |               nan |                 nan |                 nan | برج خليفة             | Burj Khalifa          | محطة مترو بنك أبوظبي التجاري | ADCB Metro Station         | مول دبي           | Dubai Mall        |        nan |        nan |             0 |          1062.72 |        1.2e+06 |            1129.18 |          nan |                nan |                      1 |                      1 |                      0 |
+|  3 | 2-13-2001-547    |             13 |                2 | رهون             | Mortgages        | تسجيل رهن           | Mortgage Registration | 23-07-2001      |                  2 | مبنى               | Building           |                    nan |                    nan |                    nan | تجاري               | Commercial          |             1 | العقارات القائمة | Existing Properties |       388 | عود ميثا       | Oud Metha      |                nan |                nan |              nan |               nan |               nan |                 nan |                 nan | برج خليفة             | Burj Khalifa          | محطة مترو عود ميثاء          | Oud Metha Metro Station    | مول دبي           | Dubai Mall        |        nan |        nan |             0 |          1393.55 |        3.5e+06 |            2511.57 |          nan |                nan |                      5 |                      1 |                      0 |
+|  4 | 2-13-2020-9477   |             13 |                2 | رهون             | Mortgages        | تسجيل رهن           | Mortgage Registration | 30-11-2020      |                  2 | مبنى               | Building           |                    nan |                    nan |                    nan | سكني                | Residential         |             1 | العقارات القائمة | Existing Properties |       276 | البدع          | Al Bada        |                nan |                nan |              nan |               nan |               nan |                 nan |                 nan | برج خليفة             | Burj Khalifa          | محطة مترو المركز التجاري     | Trade Centre Metro Station | مول دبي           | Dubai Mall        |        nan |        nan |             0 |           278.71 |        2.5e+06 |            8969.9  |          nan |                nan |                      1 |                      1 |                      0 |
+
+--- INFO ---
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 1000 entries, 0 to 999
+Data columns (total 46 columns):
+ #   Column                Non-Null Count  Dtype  
+---  ------                --------------  -----  
+ 0   transaction_id        1000 non-null   object 
+ 1   procedure_id          1000 non-null   int64  
+ 2   trans_group_id        1000 non-null   int64  
+ 3   trans_group_ar        1000 non-null   object 
+ 4   trans_group_en        1000 non-null   object 
+ 5   procedure_name_ar     1000 non-null   object 
+ 6   procedure_name_en     1000 non-null   object 
+ 7   instance_date         1000 non-null   object 
+ 8   property_type_id      1000 non-null   int64  
+ 9   property_type_ar      1000 non-null   object 
+ 10  property_type_en      1000 non-null   object 
+ 11  property_sub_type_id  433 non-null    float64
+ 12  property_sub_type_ar  433 non-null    object 
+ 13  property_sub_type_en  433 non-null    object 
+ 14  property_usage_ar     1000 non-null   object 
+ 15  property_usage_en     1000 non-null   object 
+ 16  reg_type_id           1000 non-null   int64  
+ 17  reg_type_ar           1000 non-null   object 
+ 18  reg_type_en           1000 non-null   object 
+ 19  area_id               1000 non-null   int64  
+ 20  area_name_ar          1000 non-null   object 
+ 21  area_name_en          1000 non-null   object 
+ 22  building_name_ar      432 non-null    object 
+ 23  building_name_en      432 non-null    object 
+ 24  project_number        243 non-null    float64
+ 25  project_name_ar       243 non-null    object 
+ 26  project_name_en       243 non-null    object 
+ 27  master_project_en     458 non-null    object 
+ 28  master_project_ar     458 non-null    object 
+ 29  nearest_landmark_ar   993 non-null    object 
+ 30  nearest_landmark_en   993 non-null    object 
+ 31  nearest_metro_ar      1000 non-null   object 
+ 32  nearest_metro_en      1000 non-null   object 
+ 33  nearest_mall_ar       961 non-null    object 
+ 34  nearest_mall_en       961 non-null    object 
+ 35  rooms_ar              433 non-null    object 
+ 36  rooms_en              433 non-null    object 
+ 37  has_parking           1000 non-null   int64  
+ 38  procedure_area        1000 non-null   float64
+ 39  actual_worth          1000 non-null   float64
+ 40  meter_sale_price      1000 non-null   float64
+ 41  rent_value            22 non-null     float64
+ 42  meter_rent_price      22 non-null     float64
+ 43  no_of_parties_role_1  1000 non-null   int64  
+ 44  no_of_parties_role_2  1000 non-null   int64  
+ 45  no_of_parties_role_3  1000 non-null   int64  
+dtypes: float64(7), int64(9), object(30)
+memory usage: 359.5+ KB
+
+
+--- MISSING VALUES (Sample 1000) ---
+transaction_id            0
+procedure_id              0
+trans_group_id            0
+trans_group_ar            0
+trans_group_en            0
+procedure_name_ar         0
+procedure_name_en         0
+instance_date             0
+property_type_id          0
+property_type_ar          0
+property_type_en          0
+property_sub_type_id    567
+property_sub_type_ar    567
+property_sub_type_en    567
+property_usage_ar         0
+property_usage_en         0
+reg_type_id               0
+reg_type_ar               0
+reg_type_en               0
+area_id                   0
+area_name_ar              0
+area_name_en              0
+building_name_ar        568
+building_name_en        568
+project_number          757
+project_name_ar         757
+project_name_en         757
+master_project_en       542
+master_project_ar       542
+nearest_landmark_ar       7
+nearest_landmark_en       7
+nearest_metro_ar          0
+nearest_metro_en          0
+nearest_mall_ar          39
+nearest_mall_en          39
+rooms_ar                567
+rooms_en                567
+has_parking               0
+procedure_area            0
+actual_worth              0
+meter_sale_price          0
+rent_value              978
+meter_rent_price        978
+no_of_parties_role_1      0
+no_of_parties_role_2      0
+no_of_parties_role_3      0
+
+--- UNIQUE VALUES (Sample 1000) ---
+transaction_id          1000
+procedure_id              13
+trans_group_id             3
+trans_group_ar             3
+trans_group_en             3
+procedure_name_ar         13
+procedure_name_en         13
+instance_date            847
+property_type_id           4
+property_type_ar           4
+property_type_en           4
+property_sub_type_id       5
+property_sub_type_ar       5
+property_sub_type_en       5
+property_usage_ar          7
+property_usage_en          7
+reg_type_id                2
+reg_type_ar                2
+reg_type_en                2
+area_id                   80
+area_name_ar              80
+area_name_en              80
+building_name_ar          40
+building_name_en          40
+project_number            17
+project_name_ar           17
+project_name_en           17
+master_project_en          8
+master_project_ar          8
+nearest_landmark_ar        5
+nearest_landmark_en        5
+nearest_metro_ar          45
+nearest_metro_en          45
+nearest_mall_ar            4
+nearest_mall_en            4
+rooms_ar                   9
+rooms_en                   9
+has_parking                2
+procedure_area           673
+actual_worth             637
+meter_sale_price         932
+rent_value                21
+meter_rent_price          22
+no_of_parties_role_1      15
+no_of_parties_role_2      10
+no_of_parties_role_3       4
