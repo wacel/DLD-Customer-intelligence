@@ -1,5 +1,6 @@
 import argparse
 import os
+import json
 
 from data_pipeline.preprocessing import load_and_preprocess
 from features.engineering import extract_features
@@ -19,6 +20,43 @@ def pipeline(data_path, sample_size=None, n_clusters="auto", churn_reference_yea
 
     print(f"1. Loading and preprocessing data from {data_path}...")
     df = load_and_preprocess(data_path, sample_size=sample_size)
+    # Basic data quality report for key columns
+    os.makedirs('evaluation', exist_ok=True)
+    dq_cols = [
+        'transaction_id',
+        'instance_date',
+        'actual_worth',
+        'meter_sale_price',
+        'area_name_en',
+        'area_name_ar',
+        'property_usage_en',
+        'property_type_en',
+        'reg_type_en',
+    ]
+    data_quality = {}
+    n_rows = len(df)
+    for col in dq_cols:
+        if col not in df.columns:
+            continue
+        s = df[col]
+        info = {
+            'dtype': str(s.dtype),
+            'missing_pct': float(s.isna().mean()),
+            'distinct': int(s.nunique(dropna=True)),
+        }
+        if pd.api.types.is_numeric_dtype(s):
+            info['min'] = float(s.min())
+            info['max'] = float(s.max())
+        data_quality[col] = info
+    with open('evaluation/data_quality.json', 'w', encoding='utf-8') as f:
+        json.dump(
+            {
+                'n_rows': int(n_rows),
+                'columns': data_quality,
+            },
+            f,
+            indent=2,
+        )
     print("2. Extracting features...")
     feats = extract_features(df)
 

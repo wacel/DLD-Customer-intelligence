@@ -112,6 +112,14 @@ def load_area_aggregates():
 
 
 @st.cache_data
+def load_data_quality():
+    if os.path.exists("evaluation/data_quality.json"):
+        with open("evaluation/data_quality.json", encoding="utf-8") as f:
+            return json.load(f)
+    return None
+
+
+@st.cache_data
 def load_year_trends(data_path="Transactions.csv"):
     """
     Simple yearly trends: transaction volume and median worth per year.
@@ -212,6 +220,54 @@ area_cohort = load_area_cohort()
 segment_arabic_areas = load_segment_arabic_areas()
 segment_year_trends = load_segment_year_trends()
 churn_predictions = load_churn_predictions()
+data_quality = load_data_quality()
+
+
+# Segment playbooks to turn segments into actionable personas
+SEGMENT_PLAYBOOKS = {
+    0: {
+        "title": "Institutional / High-volume investors",
+        "summary": "Large, frequent deals; focus on portfolio products, bulk transactions, and long-term relationships.",
+    },
+    1: {
+        "title": "Prime / Luxury yield seekers",
+        "summary": "High-ticket assets in prime areas; emphasize quality, stability, and access to premium stock.",
+    },
+    2: {
+        "title": "Retail investors",
+        "summary": "Smaller tickets, more price-sensitive; recommend education, loyalty programs, and risk-managed products.",
+    },
+    3: {
+        "title": "Emerging market speculators",
+        "summary": "Opportunistic in new or fast-developing areas; highlight upside and pipeline, but manage churn risk.",
+    },
+    4: {
+        "title": "Long-term holders",
+        "summary": "Stable holdings and low turnover; focus on asset management, refinancing, and cross-sell opportunities.",
+    },
+    5: {
+        "title": "Mixed-use / diversified investors",
+        "summary": "Exposure across usage types and areas; offer portfolio analytics and diversification strategies.",
+    },
+    6: {
+        "title": "High-churn opportunists",
+        "summary": "In-and-out behavior; target with retention and reactivation offers around key renewal windows.",
+    },
+    7: {
+        "title": "Niche segment",
+        "summary": "Smaller, specialized group; investigate in more detail to define a tailored playbook.",
+    },
+}
+
+
+def get_segment_playbook(seg_label: int):
+    return SEGMENT_PLAYBOOKS.get(
+        int(seg_label),
+        {
+            "title": f"Segment {seg_label}",
+            "summary": "Custom playbook to be defined based on segment characteristics.",
+        },
+    )
 
 tab0, tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs([
     "Analyst Overview",
@@ -266,6 +322,26 @@ with tab0:
     else:
         with col_kpi4:
             st.metric("Top 10% churn lift", "N/A")
+
+    # Data health snapshot
+    st.markdown("### Data health (key fields)")
+    if data_quality is not None:
+        dq_cols = data_quality.get("columns", {})
+        rows = []
+        for col_name, info in dq_cols.items():
+            rows.append(
+                {
+                    "column": col_name,
+                    "dtype": info.get("dtype", ""),
+                    "missing %": round(info.get("missing_pct", 0.0) * 100, 2),
+                    "#distinct": info.get("distinct", 0),
+                }
+            )
+        dq_df = pd.DataFrame(rows)
+        dq_df = dq_df.sort_values("missing %", ascending=False)
+        st.dataframe(dq_df, use_container_width=True)
+    else:
+        st.info("No data quality report found. Run `python main.py` to generate evaluation/data_quality.json.")
 
     # Key charts
     st.markdown("### Volume and price over time")
@@ -372,6 +448,10 @@ with tab1:
             st.markdown("### Segment evolution over time")
             seg_ids = sorted(segment_year_trends["segment"].unique())
             chosen_seg = st.selectbox("Select segment for trend view", seg_ids, key="seg_trend_select")
+            # Show a simple persona/playbook for this segment
+            playbook = get_segment_playbook(chosen_seg)
+            st.markdown(f"**Segment {chosen_seg}: {playbook['title']}**")
+            st.caption(playbook["summary"])
             seg_slice = segment_year_trends[segment_year_trends["segment"] == chosen_seg]
             col_s1, col_s2 = st.columns(2)
             with col_s1:
@@ -770,6 +850,13 @@ with tab7:
                             st.info("Segment profile not found in cluster_profiles.csv.")
                     except Exception:
                         st.info("Could not load segment profile for comparison.")
+
+                # Segment playbook for this scenario
+                if seg_label is not None:
+                    st.subheader("Suggested playbook for this scenario")
+                    pb = get_segment_playbook(seg_label)
+                    st.markdown(f"**{pb['title']}**")
+                    st.write(pb["summary"])
 
             except Exception as e:
                 st.error(f"Could not run simulation: {e}")

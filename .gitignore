@@ -1,2 +1,16 @@
 Transactions.csv
+__pycache__/
+*.py[cod]
+*.pyo
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Regenerable artifacts
+data/
+evaluation/
+models/
 
